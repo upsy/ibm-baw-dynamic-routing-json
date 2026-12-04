@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#0b1626" stroke-width="2"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#1d58b0" stroke-width="2.2"/>
+    </marker>
+  </defs>
+  <rect width="980" height="420" fill="#f3f5f8" stroke="#0b1626" stroke-width="3"/>
+  <rect x="0" y="0" width="980" height="54" fill="#0f2742"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a8b4f2">IBM BAW DYNAMIC ROUTING · VERSIONED JSON + ONE GENERIC PROCESS</text>
+  <text x="952" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#bac7d6">dragosiatan.com</text>
+
+  <!-- Left: JSON Data -->
+  <rect x="28" y="82" width="300" height="304" fill="#ffffff" stroke="#1d58b0" stroke-width="2.5"/>
+  <rect x="28" y="82" width="300" height="38" fill="#dfe9f6"/>
+  <text x="44" y="106" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0f2742">1. ROUTE DATA (route_versions v4)</text>
+  <text x="44" y="142" font-family="ui-monospace, monospace" font-size="13" fill="#0b1626">"manager-approval": [</text>
+  <text x="56" y="166" font-family="ui-monospace, monospace" font-size="13" fill="#a2191f">{ "outcome": "rejected",</text>
+  <text x="72" y="186" font-family="ui-monospace, monospace" font-size="13" fill="#a2191f">"go": "stop" },</text>
+  <text x="56" y="212" font-family="ui-monospace, monospace" font-size="13" fill="#1d58b0">{ "amountOver": 10000,</text>
+  <text x="72" y="232" font-family="ui-monospace, monospace" font-size="13" fill="#1d58b0">"go": "finance-approval" },</text>
+  <text x="56" y="258" font-family="ui-monospace, monospace" font-size="13" fill="#1d58b0">{ "category": "software",</text>
+  <text x="72" y="278" font-family="ui-monospace, monospace" font-size="13" fill="#1d58b0">"go": "it-security" },</text>
+  <text x="56" y="304" font-family="ui-monospace, monospace" font-size="13" fill="#4a5667">{ "otherwise": true,</text>
+  <text x="72" y="324" font-family="ui-monospace, monospace" font-size="13" fill="#4a5667">"go": "place-order" }</text>
+  <text x="44" y="346" font-family="ui-monospace, monospace" font-size="13" fill="#0b1626">]</text>
+  <text x="44" y="372" font-family="system-ui, sans-serif" font-size="13" fill="#4a5667">Validated against route.schema.json</text>
+
+  <!-- Arrow from JSON to Load Route -->
+  <line x1="328" y1="176" x2="384" y2="176" stroke="#1d58b0" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr-b)"/>
+
+  <!-- Right: Fixed BAW Process -->
+  <rect x="364" y="82" width="588" height="304" fill="#ffffff" stroke="#0b1626" stroke-width="2.5"/>
+  <rect x="364" y="82" width="588" height="38" fill="#e7ecf2"/>
+  <text x="382" y="106" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0b1626">2. FIXED BAW PROCESS (ZERO SNAPSHOT DEPLOY ON ROUTE EDITS)</text>
+
+  <!-- Load route -->
+  <rect x="392" y="144" width="136" height="68" rx="6" fill="#f3f5f8" stroke="#0b1626" stroke-width="2"/>
+  <text x="460" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0b1626">Load route</text>
+  <text x="460" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#1d58b0">pins v4 once</text>
+  <line x1="528" y1="178" x2="564" y2="178" stroke="#0b1626" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Pick next steps -->
+  <rect x="572" y="144" width="158" height="68" rx="6" fill="#dfe9f6" stroke="#1d58b0" stroke-width="2.5"/>
+  <text x="651" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0f2742">Pick next steps</text>
+  <text x="651" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#1d58b0">ES5 script</text>
+  <line x1="730" y1="178" x2="774" y2="178" stroke="#0b1626" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Gateway -->
+  <polygon points="808,148 838,178 808,208 778,178" fill="#ffffff" stroke="#0b1626" stroke-width="2"/>
+  <text x="808" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0b1626">Any steps?</text>
+  <line x1="838" y1="178" x2="892" y2="178" stroke="#0b1626" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="914" cy="178" r="16" fill="#ffffff" stroke="#0b1626" stroke-width="4"/>
+  <text x="914" y="212" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0b1626">End</text>
+
+  <!-- Parallel MI Run step -->
+  <path d="M808 208 V310 H742" fill="none" stroke="#1d58b0" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="826" y="264" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#1d58b0">Yes</text>
+
+  <rect x="556" y="270" width="186" height="84" rx="6" fill="#0f2742" stroke="#0b1626" stroke-width="2"/>
+  <text x="649" y="302" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#f2f5f8">Run step</text>
+  <text x="649" y="322" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#a8b4f2">Parallel MI linked process</text>
+  <line x1="641" y1="333" x2="641" y2="346" stroke="#a8b4f2" stroke-width="2.5"/>
+  <line x1="649" y1="333" x2="649" y2="346" stroke="#a8b4f2" stroke-width="2.5"/>
+  <line x1="657" y1="333" x2="657" y2="346" stroke="#a8b4f2" stroke-width="2.5"/>
+
+  <path d="M556 310 H498 V244 H651 V218" fill="none" stroke="#1d58b0" stroke-width="2.5" marker-end="url(#arr-b)"/>
+</svg>
