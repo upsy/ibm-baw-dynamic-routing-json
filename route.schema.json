@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dragosiatan.com/schemas/ibm-baw-dynamic-routing-v1.json",
+  "title": "IBM BAW Dynamic Route Definition",
+  "description": "Versioned route graph consumed by a single generic IBM BAW process using a parallel multi-instance linked process.",
+  "type": "object",
+  "required": ["route", "version", "start", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "route": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "start": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["go"],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": { "type": "string", "enum": ["approved", "rejected", "done"] },
+            "amountOver": { "type": "number", "minimum": 0 },
+            "category": { "type": "string", "enum": ["hardware", "software", "services"] },
+            "otherwise": { "type": "boolean", "const": true },
+            "go": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
